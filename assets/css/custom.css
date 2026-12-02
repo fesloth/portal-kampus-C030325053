@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Portal Kampus Poliban — Custom Stylesheet
+   Melengkapi Tailwind CSS CDN sesuai token pada DESIGN.md
+   ========================================================================== */
+
+:root {
+  --brand-navy: #0F2A56;
+  --brand-sky: #0284C7;
+  --brand-sky-soft: #E0F2FE;
+  --ambient-shadow: 0 4px 16px rgba(15, 42, 86, 0.06);
+  --ambient-shadow-hover: 0 12px 28px rgba(15, 42, 86, 0.12);
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 250ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Material Symbols alignment (sesuai template Stitch) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Ambient Shadows & Card Micro-interaction (hanya transform & shadow) */
+.card-ambient {
+  box-shadow: var(--ambient-shadow);
+  transition:
+    transform var(--duration-state-change) var(--ease-state-change),
+    box-shadow var(--duration-state-change) var(--ease-state-change),
+    border-color var(--duration-state-change) var(--ease-state-change);
+}
+
+.card-ambient-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ambient-shadow-hover);
+}
+
+/* Sticky Header scrolled elevation */
+.site-header {
+  transition: box-shadow var(--duration-state-change) var(--ease-state-change);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 6px 20px rgba(15, 42, 86, 0.08);
+}
+
+/* Mobile Navigation Drawer Animation */
+.mobile-nav-panel {
+  transition:
+    opacity var(--duration-surface-enter) var(--ease-surface-enter),
+    transform var(--duration-surface-enter) var(--ease-surface-enter);
+}
+
+.mobile-nav-panel.is-hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+/* Modal & Surface Enter Animation */
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.surface-enter {
+  animation: surfaceEnter var(--duration-surface-enter) var(--ease-surface-enter) forwards;
+}
+
+/* FAQ Accordion smooth chevron rotation */
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-icon {
+  transition: transform var(--duration-state-change) var(--ease-state-change);
+}
+
+/* Line clamp utilities untuk kartu agar tinggi konsisten */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Respect prefers-reduced-motion sesuai DESIGN.md */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-ambient,
+  .card-ambient-hover:hover,
+  .site-header,
+  .mobile-nav-panel,
+  .surface-enter,
+  .accordion-icon {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
